@@ -460,9 +460,10 @@ fieldset.champ legend { margin-bottom: 10px; }
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: rgba(11, 9, 8, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-top: 1px solid var(--line);
-    transform: translateY(110%); transition: transform .5s var(--ease);
+    transform: translateY(110%); opacity: 0; visibility: hidden;
+    transition: transform .5s var(--ease), opacity .3s, visibility 0s linear .5s;
   }
-  .barre-mobile.visible { transform: none; }
+  .barre-mobile.visible { transform: none; opacity: 1; visibility: visible; transition: transform .5s var(--ease), opacity .3s, visibility 0s; }
   .barre-mobile .btn { min-height: 48px; padding: 0 12px; }
   .pied { padding-bottom: 150px; }
 }

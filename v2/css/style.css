@@ -537,9 +537,10 @@ fieldset.champ legend { margin-bottom: 10px; }
     display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: var(--paper); border-top: 2px solid var(--ink);
-    transform: translateY(110%); transition: transform .45s var(--ease);
+    transform: translateY(110%); opacity: 0; visibility: hidden;
+    transition: transform .45s var(--ease), opacity .3s, visibility 0s linear .45s;
   }
-  .barre-mobile.visible { transform: none; }
+  .barre-mobile.visible { transform: none; opacity: 1; visibility: visible; transition: transform .45s var(--ease), opacity .3s, visibility 0s; }
   .barre-mobile .bouton { min-height: 48px; padding: 0 8px; gap: 7px; font-size: 12px; letter-spacing: .06em; }
   .barre-mobile .bouton:hover { transform: none; box-shadow: none; }
   .dos { padding-bottom: 140px; }
