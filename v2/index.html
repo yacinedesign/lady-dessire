@@ -16,9 +16,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../assets/img/tabouret.webp">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  <symbol id="logo-ld" viewBox="0 0 64 64">
+    <rect class="logo-fond" width="64" height="64"/>
+    <path class="logo-trait" d="M9 11h9v33h12v9H9Z"/>
+    <path class="logo-trait" fill-rule="evenodd" d="M33 11h8c10.5 0 16 7.5 16 21s-5.5 21-16 21h-8ZM42 20v24c4.8 0 6.5-4.5 6.5-12S46.8 20 42 20Z"/>
+  </symbol>
+</svg>
 <a class="saut" href="#contenu">Aller au contenu</a>
 
 <!-- Film plastique 18+ : à chaque nouvelle visite -->
@@ -36,12 +44,13 @@
 </div>
 
 <header class="entete" id="entete">
-  <a class="marque" href="#couverture">Lady Dessire</a>
+  <a class="marque" href="#couverture" aria-label="Lady Dessire, retour à la couverture"><svg class="logo" aria-hidden="true"><use href="#logo-ld"/></svg><span>Lady Dessire</span></a>
   <nav class="nav" id="nav" aria-label="Navigation principale">
     <a href="#edito">Édito</a>
     <a href="#carte">La carte</a>
     <a href="#lookbook">Lookbook</a>
     <a href="#infos">Infos</a>
+    <a class="nav-wa" href="https://wa.me/33753450833" target="_blank" rel="noopener" aria-label="WhatsApp, 07 53 45 08 33"><svg class="ic-wa" aria-hidden="true"><use href="#ic-wa"/></svg><span>07&nbsp;53&nbsp;45&nbsp;08&nbsp;33</span></a>
     <a class="nav-reserver" href="#reservation">Réserver</a>
   </nav>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
@@ -67,7 +76,7 @@
         <p class="ligne-couv entree" style="--d:1s"><strong>Elle domine, elle ne se soumet pas.</strong> Soft ou hard, vos limites d'abord, puis c'est elle qui mène.</p>
         <div class="couv-actions entree" style="--d:1.1s">
           <a class="bouton bouton-encre" href="#reservation">Réserver une séance</a>
-          <a class="bouton bouton-trait" href="#edito">Feuilleter</a>
+          <a class="bouton bouton-accent" href="https://wa.me/33753450833" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#ic-wa"/></svg>Écrire sur WhatsApp</a>
         </div>
         <a class="code-barres entree" style="--d:1.2s" href="tel:+33753450833" aria-label="Appeler le 07 53 45 08 33">
           <svg id="barres" viewBox="0 0 160 46" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -79,8 +88,8 @@
         <img class="photo-fond" src="../assets/img/tabouret.webp" width="696" height="1111" alt="Lady Dessire en body de latex noir et escarpins à plumes orange, assise sur un tabouret blanc devant une baie vitrée">
         <img class="photo-detour" src="../assets/img/tabouret-detour.webp" width="696" height="1111" alt="" aria-hidden="true">
         <div class="pastille" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><defs><path id="cercle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#cercle" textLength="272" lengthAdjust="spacing">PHOTOS RÉELLES ET RÉCENTES ·</textPath></text></svg>
-          <span>100&nbsp;%</span>
+          <svg viewBox="0 0 120 120"><defs><path id="cercle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#cercle" textLength="272" lengthAdjust="spacing">SUR RENDEZ-VOUS · SEPT JOURS SUR SEPT ·</textPath></text></svg>
+          <span>7/7</span>
         </div>
       </figure>
 
@@ -96,7 +105,7 @@
   <section class="section edito" id="edito" data-page="02" data-nom="Édito">
     <div class="conteneur edito-grille">
       <figure class="edito-photo apparait">
-        <img src="../assets/img/canape-allongee.webp" width="616" height="412" loading="lazy" alt="Lady Dessire allongée sur un canapé bleu canard, en body de latex noir et escarpins à plumes">
+        <img src="../assets/img/canape-allongee.webp" width="1400" height="933" loading="lazy" alt="Lady Dessire allongée sur un canapé bleu canard, en body de latex noir et escarpins à plumes">
         <figcaption>Latex noir, velours bleu canard, plumes orange.</figcaption>
       </figure>
       <div class="edito-texte">
@@ -105,7 +114,7 @@
           <p class="lettrine">Je m'appelle Dessire. Latina, trente-quatre ans, dominatrice indépendante à Annemasse, à deux pas de Genève.</p>
           <p>Je domine et je ne me soumets pas. Avant chaque séance, nous parlons de vos envies et de vos limites. Ensuite, c'est moi qui décide.</p>
           <p>Je reçois dans un appartement privé et discret, à cinq minutes du centre-ville, avec un parking tout près. Je ne me déplace que pour les soumis que je connais déjà.</p>
-          <p>Toutes mes photos sont réelles et récentes.</p>
+          <p>Ce sont bien mes photos, récentes et retouchées.</p>
         </div>
         <p class="signe apparait">— Lady Dessire</p>
       </div>
@@ -124,13 +133,13 @@
           <span class="plat-num">01</span>
           <span class="plat-nom">Domination soft</span>
           <span class="plat-desc">Autorité, consignes et contrôle, pour découvrir à votre rythme.</span>
-          <img src="../assets/img/canape-face.webp" width="659" height="419" loading="lazy" alt="" style="object-position:26% 50%">
+          <img src="../assets/img/canape-face.webp" width="1400" height="890" loading="lazy" alt="" style="object-position:26% 50%">
         </li>
         <li class="plat apparait">
           <span class="plat-num">02</span>
           <span class="plat-nom">Domination hard</span>
           <span class="plat-desc">Pour les soumis expérimentés, dans les limites convenues avant la séance.</span>
-          <img src="../assets/img/manteau.webp" width="707" height="740" loading="lazy" alt="" style="object-position:50% 35%">
+          <img src="../assets/img/manteau.webp" width="1100" height="1100" loading="lazy" alt="" style="object-position:50% 35%">
         </li>
         <li class="plat apparait">
           <span class="plat-num">03</span>
@@ -142,7 +151,7 @@
           <span class="plat-num">04</span>
           <span class="plat-nom">Latex et vinyle</span>
           <span class="plat-desc">Body, cuissardes et tenues brillantes, selon la séance.</span>
-          <img src="../assets/img/latex-rouge.webp" width="1100" height="1484" loading="lazy" alt="" style="object-position:50% 55%">
+          <img src="../assets/img/latex-rouge.webp" width="1080" height="1456" loading="lazy" alt="" style="object-position:50% 55%">
         </li>
         <li class="plat apparait">
           <span class="plat-num">05</span>
@@ -154,7 +163,7 @@
           <span class="plat-num">06</span>
           <span class="plat-nom">Jeux de rôle</span>
           <span class="plat-desc">Tenues et scénarios convenus à l'avance.</span>
-          <img src="../assets/img/turban-plumes.webp" width="546" height="532" loading="lazy" alt="">
+          <img src="../assets/img/turban-plumes.webp" width="1100" height="1100" loading="lazy" alt="">
         </li>
       </ol>
     </div>
@@ -165,18 +174,18 @@
     <div class="lookbook-colle">
       <div class="conteneur lookbook-tete">
         <h2>Lookbook</h2>
-        <p>Neuf tenues, photos réelles et récentes. <span class="sur-ordi">Continuez à descendre, les pages défilent.</span><span class="sur-mobile">Glissez pour voir la suite.</span></p>
+        <p>Neuf tenues, photos récentes et retouchées. <span class="sur-ordi">Continuez à descendre, les pages défilent.</span><span class="sur-mobile">Glissez pour voir la suite.</span></p>
       </div>
       <div class="piste" id="piste">
         <figure class="look" style="--hn:1111"><button type="button"><img src="../assets/img/tabouret.webp" width="696" height="1111" loading="lazy" alt="Body en latex noir et escarpins à plumes orange"></button><figcaption><b>01</b> Body en latex noir, escarpins à plumes orange</figcaption></figure>
-        <figure class="look" style="--hn:419"><button type="button"><img src="../assets/img/canape-face.webp" width="659" height="419" loading="lazy" alt="Latex noir sur un canapé en velours bleu canard"></button><figcaption><b>02</b> Latex noir sur velours bleu canard</figcaption></figure>
-        <figure class="look" style="--hn:1484"><button type="button"><img src="../assets/img/latex-rouge.webp" width="1100" height="1484" loading="lazy" alt="Cuissardes en vinyle rouge et sandales noires cloutées"></button><figcaption><b>03</b> Cuissardes en vinyle rouge, sandales cloutées</figcaption></figure>
-        <figure class="look" style="--hn:740"><button type="button"><img src="../assets/img/manteau.webp" width="707" height="740" loading="lazy" alt="Manteau de fourrure, jupe de cuir et spartiates lacées"></button><figcaption><b>04</b> Manteau de fourrure, jupe de cuir, spartiates lacées</figcaption></figure>
-        <figure class="look" style="--hn:335"><button type="button"><img src="../assets/img/turban.webp" width="696" height="335" loading="lazy" alt="Turban noir et col de cristaux"></button><figcaption><b>05</b> Turban noir, col de cristaux</figcaption></figure>
+        <figure class="look" style="--hn:890"><button type="button"><img src="../assets/img/canape-face.webp" width="1400" height="890" loading="lazy" alt="Latex noir sur un canapé en velours bleu canard"></button><figcaption><b>02</b> Latex noir sur velours bleu canard</figcaption></figure>
+        <figure class="look" style="--hn:1456"><button type="button"><img src="../assets/img/latex-rouge.webp" width="1080" height="1456" loading="lazy" alt="Cuissardes en vinyle rouge et sandales noires cloutées"></button><figcaption><b>03</b> Cuissardes en vinyle rouge, sandales cloutées</figcaption></figure>
+        <figure class="look" style="--hn:1100"><button type="button"><img src="../assets/img/manteau.webp" width="1100" height="1100" loading="lazy" alt="Manteau de fourrure, jupe de cuir et spartiates lacées"></button><figcaption><b>04</b> Manteau de fourrure, jupe de cuir, spartiates lacées</figcaption></figure>
+        <figure class="look" style="--hn:674"><button type="button"><img src="../assets/img/turban.webp" width="1400" height="674" loading="lazy" alt="Turban noir et col de cristaux"></button><figcaption><b>05</b> Turban noir, col de cristaux</figcaption></figure>
         <figure class="look" style="--hn:1481"><button type="button"><img src="../assets/img/cravache.webp" width="924" height="1481" loading="lazy" alt="Bas noirs, escarpins vernis et cravache"></button><figcaption><b>06</b> Bas noirs, escarpins vernis, cravache</figcaption></figure>
-        <figure class="look" style="--hn:532"><button type="button"><img src="../assets/img/turban-plumes.webp" width="546" height="532" loading="lazy" alt="Sandales à plumes noires dans une baignoire"></button><figcaption><b>07</b> Sandales à plumes noires</figcaption></figure>
+        <figure class="look" style="--hn:1100"><button type="button"><img src="../assets/img/turban-plumes.webp" width="1100" height="1100" loading="lazy" alt="Sandales à plumes noires dans une baignoire"></button><figcaption><b>07</b> Sandales à plumes noires</figcaption></figure>
         <figure class="look" style="--hn:585"><button type="button"><img src="../assets/img/pieds.webp" width="720" height="585" loading="lazy" alt="Pieds au vernis rouge avec strass"></button><figcaption><b>08</b> Vernis rouge et strass</figcaption></figure>
-        <figure class="look" style="--hn:412"><button type="button"><img src="../assets/img/canape-allongee.webp" width="616" height="412" loading="lazy" alt="Allongée sur le canapé bleu canard, latex et plumes"></button><figcaption><b>09</b> Allongée, latex et plumes</figcaption></figure>
+        <figure class="look" style="--hn:933"><button type="button"><img src="../assets/img/canape-allongee.webp" width="1400" height="933" loading="lazy" alt="Allongée sur le canapé bleu canard, latex et plumes"></button><figcaption><b>09</b> Allongée, latex et plumes</figcaption></figure>
       </div>
       <div class="conteneur lookbook-bas">
         <span class="jauge"><span id="jauge"></span></span>
@@ -225,7 +234,7 @@
     <div class="conteneur">
       <div class="entete-section apparait">
         <h2>Réservation</h2>
-        <p>Remplissez le carton&nbsp;: il se complète en direct et part sur mon WhatsApp. Rien n'est enregistré sur ce site. Pour le jour même, appelez le <a href="tel:+33753450833">07&nbsp;53&nbsp;45&nbsp;08&nbsp;33</a>.</p>
+        <p>Remplissez le carton&nbsp;: il se complète en direct et part sur mon WhatsApp. Rien n'est enregistré sur ce site. Pour le jour même, écrivez-moi directement sur <a href="https://wa.me/33753450833" target="_blank" rel="noopener">WhatsApp au 07&nbsp;53&nbsp;45&nbsp;08&nbsp;33</a> ou appelez.</p>
       </div>
       <div class="resa-grille">
         <form class="form apparait" id="resa" novalidate>
@@ -327,7 +336,7 @@
     <p class="dos-titre" aria-hidden="true">Dessire</p>
     <div class="dos-grille">
       <p>Lady Dessire<br>Dominatrice à Annemasse, Haute-Savoie</p>
-      <p>Sur rendez-vous<br><a href="tel:+33753450833">07&nbsp;53&nbsp;45&nbsp;08&nbsp;33</a></p>
+      <p>Sur rendez-vous<br><a href="https://wa.me/33753450833" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+33753450833">07&nbsp;53&nbsp;45&nbsp;08&nbsp;33</a></p>
       <p>Site réservé aux adultes<br><button class="lien" type="button" data-ouvre="legal">Mentions légales et confidentialité</button></p>
       <p>© 2026</p>
     </div>
@@ -337,7 +346,8 @@
 <p class="folio-courant" id="folio" aria-hidden="true"><span>Dessire</span> <span id="folio-texte">p. 01 · Couverture</span></p>
 
 <div class="barre-mobile" id="barre-mobile">
-  <a class="bouton bouton-accent" href="#reservation">Réserver</a>
+  <a class="bouton bouton-accent" href="https://wa.me/33753450833" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#ic-wa"/></svg>WhatsApp</a>
+  <a class="bouton bouton-encre" href="#reservation">Réserver</a>
   <a class="bouton bouton-trait" href="tel:+33753450833">Appeler</a>
 </div>
 
@@ -362,7 +372,7 @@
   <button class="vis-btn legal-fermer" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <h2 id="legal-titre">Mentions légales</h2>
   <h3>Éditrice</h3>
-  <p>Lady Dessire (nom d'artiste), Annemasse, Haute-Savoie. Contact&nbsp;: 07&nbsp;53&nbsp;45&nbsp;08&nbsp;33.</p>
+  <p>Lady Dessire (nom d'artiste), Annemasse, Haute-Savoie. Contact&nbsp;: 07&nbsp;53&nbsp;45&nbsp;08&nbsp;33 (téléphone et WhatsApp).</p>
   <h3>Hébergement</h3>
   <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
   <h3>Public</h3>
