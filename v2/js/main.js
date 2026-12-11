@@ -193,6 +193,31 @@
   }, { passive: true });
   dimensionner();
 
+  /* ---------- Vidéo : lecture muette quand elle est à l'écran ---------- */
+  const video = $('#video-tigre');
+  if (video) {
+    const cadre = video.closest('.video-cadre');
+    const bouton = $('#video-bouton');
+    let voulue = !reduit;   // en mouvement réduit, elle attend un clic
+    let visible = false;
+    const maj = () => {
+      const pause = !voulue || video.paused;
+      cadre.classList.toggle('en-pause', pause);
+      bouton.setAttribute('aria-pressed', String(pause));
+      bouton.setAttribute('aria-label', pause ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+    };
+    const appliquer = () => {
+      if (voulue && visible) { const p = video.play(); if (p) p.catch(() => { voulue = false; maj(); }); }
+      else video.pause();
+      maj();
+    };
+    video.addEventListener('play', maj);
+    video.addEventListener('pause', maj);
+    bouton.addEventListener('click', () => { voulue = video.paused; appliquer(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; appliquer(); }, { threshold: .25 }).observe(video);
+    maj();
+  }
+
   /* ---------- Visionneuse ---------- */
   const vis = $('#visionneuse');
   const visImg = $('#vis-img');
