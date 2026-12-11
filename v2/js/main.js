@@ -206,8 +206,9 @@
       bouton.setAttribute('aria-pressed', String(pause));
       bouton.setAttribute('aria-label', pause ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
     };
+    let enGrand = false;
     const appliquer = () => {
-      if (voulue && visible) { const p = video.play(); if (p) p.catch(() => { voulue = false; maj(); }); }
+      if (voulue && visible && !enGrand) { const p = video.play(); if (p) p.catch(() => { voulue = false; maj(); }); }
       else video.pause();
       maj();
     };
@@ -216,6 +217,44 @@
     bouton.addEventListener('click', () => { voulue = video.paused; appliquer(); });
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; appliquer(); }, { threshold: .25 }).observe(video);
     maj();
+
+    /* Vidéo agrandie */
+    const visV = $('#vis-video');
+    const grand = $('video', visV);
+    const fermerV = $('.vis-fermer', visV);
+    let declV = null;
+    const ouvrirV = () => {
+      declV = document.activeElement;
+      enGrand = true;
+      if (!grand.getAttribute('src')) grand.src = video.currentSrc || video.getAttribute('src');
+      try { grand.currentTime = video.currentTime; } catch (e) {}
+      appliquer();
+      visV.hidden = false;
+      doc.classList.add('vis-ouverte');
+      requestAnimationFrame(() => visV.classList.add('ouverte'));
+      const p = grand.play(); if (p) p.catch(() => {});
+      fermerV.focus();
+    };
+    const fermerVid = () => {
+      grand.pause();
+      try { video.currentTime = grand.currentTime; } catch (e) {}
+      enGrand = false;
+      visV.classList.remove('ouverte');
+      doc.classList.remove('vis-ouverte');
+      setTimeout(() => { visV.hidden = true; }, reduit ? 0 : 300);
+      appliquer();
+      if (declV) declV.focus({ preventScroll: true });
+    };
+    $('#video-agrandir').addEventListener('click', ouvrirV);
+    video.addEventListener('click', ouvrirV);
+    fermerV.addEventListener('click', fermerVid);
+    grand.addEventListener('click', () => { if (grand.paused) grand.play(); else grand.pause(); });
+    visV.addEventListener('click', e => { if (e.target === visV || e.target.classList.contains('vis-scene')) fermerVid(); });
+    document.addEventListener('keydown', e => {
+      if (visV.hidden) return;
+      if (e.key === 'Escape') fermerVid();
+      else if (e.key === 'Tab') { e.preventDefault(); fermerV.focus(); }
+    });
   }
 
   /* ---------- Visionneuse ---------- */

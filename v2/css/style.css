@@ -377,11 +377,21 @@ html.js .pastille { transform: scale(0) rotate(-90deg); }
 .video-rec::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: clignote 1.4s steps(2, jump-none) infinite; }
 .video-cadre.en-pause .video-rec::before { animation: none; opacity: .35; }
 @keyframes clignote { 50% { opacity: .15; } }
-.video-bouton {
+.video-bouton, .video-agrandir {
   position: absolute; right: 14px; bottom: 14px; width: 46px; height: 46px; display: grid; place-items: center; padding: 0;
   background: var(--paper); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; transition: background-color .2s, color .2s;
 }
-.video-bouton:hover { background: var(--accent); color: var(--on-accent); }
+.video-agrandir { top: 14px; bottom: auto; }
+.video-bouton:hover, .video-agrandir:hover { background: var(--accent); color: var(--on-accent); }
+.video-cadre video { cursor: zoom-in; }
+.vis-scene video {
+  display: block; width: min(100%, calc((100vh - 150px) * .8045)); width: min(100%, calc((100svh - 150px) * .8045));
+  height: auto; aspect-ratio: 576 / 716; background: #000; cursor: pointer;
+}
+@media (max-width: 760px) {
+  .vis-video .vis-scene { padding: 70px 0 8px; }
+  .vis-video .vis-bas span:last-child { display: none; }
+}
 .video-bouton .ic-lecture, .video-cadre.en-pause .video-bouton .ic-pause { display: none; }
 .video-cadre.en-pause .video-bouton .ic-lecture { display: block; }
 .video-cadre figcaption { margin-top: 26px; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
